@@ -133,7 +133,7 @@ export function QAInspect() {
   )
 
   return (
-    <section ref={section} id="qa" className="relative overflow-hidden bg-ink md:motion-safe:h-screen" aria-labelledby="qa-title">
+    <section ref={section} id="qa" className="relative overflow-hidden bg-ink md:anim:h-screen" aria-labelledby="qa-title">
       <div className="hatch-bone absolute inset-0" aria-hidden="true" />
 
       <div className="relative z-0 grid h-full gap-6 px-4 py-24 md:grid-cols-[1.35fr_1fr] md:items-center md:gap-10 md:px-10 md:py-0">
@@ -202,7 +202,7 @@ export function QAInspect() {
       </div>
 
       {/* entrada: corte con líneas de velocidad (dos mitades) */}
-      <div className="qa-cut pointer-events-none absolute inset-0 z-10 hidden md:motion-safe:block" aria-hidden="true">
+      <div className="qa-cut pointer-events-none absolute inset-0 z-10 hidden md:anim:block" aria-hidden="true">
         {(['a', 'b'] as const).map((half) => (
           <div
             key={half}

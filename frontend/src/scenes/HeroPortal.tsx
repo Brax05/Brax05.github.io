@@ -2,6 +2,9 @@ import { useLayoutEffect, useRef } from 'react'
 import { Colonnade } from '../components/art/Column'
 import portrait from '../assets/brax-engraved.webp'
 import { NoteCard } from '../components/ui/NoteCard'
+import { QuickNav } from '../components/ui/QuickNav'
+import { ScrollHint } from '../components/ui/ScrollHint'
+import { SimpleToggle } from '../components/ui/SimpleToggle'
 import { useLineDissolve } from '../hooks/useLineDissolve'
 import { usePortalReveal } from '../hooks/usePortalReveal'
 import { gsap } from '../lib/gsap'
@@ -124,6 +127,10 @@ export function HeroPortal() {
 
       {/* UI en primer plano */}
       <div className="hero-ui pointer-events-none absolute inset-x-0 bottom-0 flex flex-col gap-3 p-4 md:flex-row md:items-end md:justify-between md:p-8">
+        <div className="pointer-events-auto flex flex-wrap items-center gap-3 md:hidden">
+          <ScrollHint />
+          <SimpleToggle compact />
+        </div>
         <NoteCard className="pointer-events-auto max-w-sm">
           <p className="font-display text-2xl font-black leading-none md:text-4xl">
             {t.hero.first} “Brax”
@@ -131,19 +138,19 @@ export function HeroPortal() {
             {t.hero.last}
           </p>
           <p className="label-lg mt-2 text-blood">{t.hero.role}</p>
+          <p className="label mt-3 hidden border-t border-ink/25 pt-2 md:block">{t.hero.degree}</p>
+          <p className="label mt-1 hidden md:block">↳ {t.hero.istqb}</p>
         </NoteCard>
-        <div className="hidden flex-col items-start gap-2 md:flex md:items-end">
-          <NoteCard className="max-w-xs">
-            <p className="label">{t.hero.degree}</p>
-          </NoteCard>
-          <NoteCard className="max-w-xs">
-            <p className="label">{t.hero.istqb}</p>
-          </NoteCard>
+        {/* atajos: quien sólo quiere ver una sección no tiene que recorrer todo */}
+        <div className="pointer-events-auto hidden w-60 flex-col gap-3 md:flex">
+          <QuickNav variant="list" />
+          <SimpleToggle className="w-full" />
         </div>
       </div>
-      <p className="hero-ui label absolute left-1/2 top-[calc(58%+var(--r)+24px)] hidden -translate-x-1/2 bg-ink px-2 py-1 text-bone md:block">
-        {t.hero.scroll} ↓
-      </p>
+      {/* cómo avanzar */}
+      <div className="hero-ui pointer-events-none absolute left-1/2 top-[calc(58%+var(--r)+26px)] hidden -translate-x-1/2 md:block">
+        <ScrollHint className="pointer-events-auto whitespace-nowrap" />
+      </div>
     </section>
   )
 }

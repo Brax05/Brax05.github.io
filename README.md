@@ -51,7 +51,7 @@ cp .env.example .env && export $(grep -v '^#' .env | xargs)
 
 ```bash
 cd backend  && .venv/bin/python -m pytest -q      # 13 tests: validación, 429, honeypot, caché, fallos de Supabase
-cd frontend && npm run test:e2e                   # 12 tests (6 × desktop/móvil): email inválido, fallback, links de proyectos, hero, idioma, volver al inicio
+cd frontend && npm run test:e2e                   # 18 tests (9 × desktop/móvil): validación, envío (simulado), fallback, links, hero, idioma, volver al inicio, índice, vista simple
 ```
 
 Los casos que aparecen en la escena QA (TC-01…TC-04) son tests reales de este repo.
@@ -67,7 +67,8 @@ Los casos que aparecen en la escena QA (TC-01…TC-04) son tests reales de este 
 ## Deploy
 
 - **Frontend → GitHub Pages** (https://brax05.github.io): cada push a `main` lo construye y publica
-  `.github/workflows/deploy.yml`. Para conectar la API, crear la variable de Actions `VITE_API_URL`
+  `.github/workflows/deploy.yml`. El formulario envía a tu email con **Web3Forms** (variable de Actions
+  `VITE_WEB3FORMS_KEY`; en local va en `frontend/.env.local`), así funciona sin backend. Para conectar la API, crear la variable de Actions `VITE_API_URL`
   (Settings → Secrets and variables → Actions → Variables) y volver a correr el workflow.
 - Alternativa: Vercel con root `frontend/`, framework Vite y la misma `VITE_API_URL`.
 - **Backend → Render**: “New Blueprint” con `render.yaml`, o Railway con
@@ -82,7 +83,10 @@ Los casos que aparecen en la escena QA (TC-01…TC-04) son tests reales de este 
 - Animaciones sobre transform / opacity / clip-path; GSAP y Framer Motion en chunks separados; fuentes self-hosted.
 - Todo lo que GSAP mueve y lleva filtro SVG tiene `will-change: transform` (lista en `index.css`): se rasteriza una vez
   en vez de recalcular el filtro en cada frame (raster durante un scroll completo: 13,8 s → 1,8 s).
-- “Volver al inicio” salta con una cortina (`jumpToTop` en `lib/lenis.ts`) en vez de rebobinar todas las escenas pinneadas.
+- Navegación: “Ir directo a” en el Hero, botón **Índice** en el header y “Volver al inicio”. Todos saltan con una
+  cortina (`jumpTo` en `lib/lenis.ts`) en vez de recorrer las escenas pinneadas.
+- **Vista simple** (`lib/simple.ts`, o `?simple=1` en la URL): sin pins, scrub, Lenis, grano ni cursor custom;
+  la mitad de alto de página. Se recuerda en localStorage; `?simple=0` vuelve a la versión animada.
 - Para medir, usar el build (`npm run build && npm run preview`): `npm run dev` sirve ~60 módulos sin minificar (~8 MB).
 
 ## Pendiente (TODO Brax)

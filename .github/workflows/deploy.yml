@@ -29,10 +29,12 @@ jobs:
           cache-dependency-path: frontend/package-lock.json
       - run: npm ci
       # Sin VITE_API_URL el sitio usa los proyectos de respaldo (src/data/projects.ts).
-      # Cuando el backend esté en Render: Settings → Secrets and variables → Actions → Variables → VITE_API_URL
+      # Variables de Actions (Settings → Secrets and variables → Actions → Variables):
+      #   VITE_WEB3FORMS_KEY → el formulario envía a tu email · VITE_API_URL → backend FastAPI (opcional)
       - run: npm run build
         env:
           VITE_API_URL: ${{ vars.VITE_API_URL }}
+          VITE_WEB3FORMS_KEY: ${{ vars.VITE_WEB3FORMS_KEY }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: frontend/dist

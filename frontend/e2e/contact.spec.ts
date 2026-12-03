@@ -30,7 +30,7 @@ test('el Hero carga primero', async ({ page }) => {
 test('toggle de idioma cambia a inglés', async ({ page }) => {
   await page.goto('/')
   await page.getByRole('button', { name: 'Switch to English' }).click()
-  await expect(page.getByRole('button', { name: 'Contact' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Index' })).toBeVisible()
 })
 
 test('“Volver al inicio” salta al Hero desde el final', async ({ page }) => {
@@ -39,4 +39,36 @@ test('“Volver al inicio” salta al Hero desde el final', async ({ page }) => 
   await expect.poll(() => page.evaluate(() => scrollY), { timeout: 5000 }).toBe(0)
   await expect(page.locator('#top')).toBeFocused()
   await expect(page.locator('#jump-curtain')).toBeHidden()
+})
+
+test('TC-03 el formulario envía a Web3Forms (simulado) y confirma', async ({ page }) => {
+  let sent: Record<string, string> | null = null
+  await page.route('https://api.web3forms.com/submit', async (route) => {
+    sent = route.request().postDataJSON()
+    await route.fulfill({ json: { success: true, message: 'Email sent successfully!' } })
+  })
+  await page.goto('/')
+  await page.getByLabel('Nombre').fill('Ada')
+  await page.getByLabel('Email').fill('ada@example.com')
+  await page.getByLabel('Mensaje').fill('Hola, necesito una web con tests.')
+  await page.getByRole('button', { name: 'Enviar' }).click()
+  await expect(page.locator('form').getByText('Mensaje recibido', { exact: false })).toBeVisible()
+  expect(sent).toMatchObject({ name: 'Ada', email: 'ada@example.com', message: 'Hola, necesito una web con tests.' })
+  expect(sent!.access_key).toBeTruthy()
+})
+
+test('índice salta directo a Proyectos', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Índice' }).click()
+  await page.locator('#site-index').getByRole('link', { name: /Proyectos/ }).click()
+  await expect(page.locator('#proyectos')).toBeFocused({ timeout: 5000 })
+  await expect(page.locator('#proyectos')).toBeInViewport()
+})
+
+test('vista simple: sin pins y se puede volver', async ({ page }) => {
+  await page.goto('/?simple=1')
+  await expect(page.locator('html')).toHaveClass(/simple/)
+  expect(await page.locator('.pin-spacer').count()).toBe(0)
+  await page.getByRole('button', { name: /Vista animada/ }).first().click()
+  await expect(page.locator('html')).not.toHaveClass(/simple/)
 })

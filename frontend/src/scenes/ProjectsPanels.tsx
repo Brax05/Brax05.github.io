@@ -97,20 +97,20 @@ export function ProjectsPanels() {
   }, [projects])
 
   return (
-    <section ref={section} id="proyectos" className="relative overflow-hidden bg-ink md:motion-safe:h-screen" aria-labelledby="projects-title">
+    <section ref={section} id="proyectos" className="relative overflow-hidden bg-ink md:anim:h-screen" aria-labelledby="projects-title">
       <div aria-hidden="true" className="projects-bg hatch-bone pointer-events-none absolute inset-y-0 left-0 w-[140%]" />
       <div
         ref={track}
-        className="projects-track relative flex flex-col gap-10 px-4 py-24 md:motion-safe:h-full md:motion-safe:w-max md:motion-safe:flex-row md:motion-safe:items-center md:motion-safe:gap-[4vw] md:motion-safe:px-[6vw] md:motion-safe:py-0"
+        className="projects-track relative flex flex-col gap-10 px-4 py-24 md:anim:h-full md:anim:w-max md:anim:flex-row md:anim:items-center md:anim:gap-[4vw] md:anim:px-[6vw] md:anim:py-0"
       >
         {/* portada */}
-        <header className="shrink-0 md:motion-safe:w-[42vw]">
+        <header className="shrink-0 md:anim:w-[42vw]">
           <p className="label text-bone/70">{t.projects.kicker}</p>
           <h2 id="projects-title" className="display mt-2 text-[17vw] text-blood md:text-[6.4vw]">
             {t.projects.title}
           </h2>
           <p className="mt-4 max-w-sm text-bone/85">{t.projects.intro}</p>
-          <p className="label mt-8 hidden text-bone/60 md:motion-safe:block">{t.projects.drag} →</p>
+          <p className="label mt-8 hidden text-bone/60 md:anim:block">{t.projects.drag} →</p>
         </header>
 
         {projects.map((p, i) => {
@@ -120,7 +120,7 @@ export function ProjectsPanels() {
           return (
           <article
             key={p.id}
-            className="project-panel group relative grid shrink-0 overflow-hidden border-[5px] border-ink bg-bone text-ink shadow-[10px_10px_0_#E10600] transition-[translate,box-shadow] duration-300 hover:-translate-y-2 hover:shadow-[16px_16px_0_#E10600] md:motion-safe:h-[74vh] md:motion-safe:w-[64vw] md:grid-cols-[1.15fr_1fr]"
+            className="project-panel group relative grid shrink-0 overflow-hidden border-[5px] border-ink bg-bone text-ink shadow-[10px_10px_0_#E10600] transition-[translate,box-shadow] duration-300 hover:-translate-y-2 hover:shadow-[16px_16px_0_#E10600] md:anim:h-[74vh] md:anim:w-[64vw] md:grid-cols-[1.15fr_1fr]"
             style={{ rotate: `${i % 2 ? 0.5 : -0.6}deg` }}
           >
             {/* toda la viñeta es un link: demo desplegada si existe; si no, GitHub */}
@@ -167,7 +167,7 @@ export function ProjectsPanels() {
           </article>
           )
         })}
-        <div aria-hidden="true" className="hidden shrink-0 md:motion-safe:block md:motion-safe:w-[6vw]" />
+        <div aria-hidden="true" className="hidden shrink-0 md:anim:block md:anim:w-[6vw]" />
       </div>
     </section>
   )

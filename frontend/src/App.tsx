@@ -6,6 +6,7 @@ import { JumpCurtain } from './components/ui/JumpCurtain'
 import { SvgDefs } from './components/ui/SvgDefs'
 import { ScrollTrigger } from './lib/gsap'
 import { initLenis } from './lib/lenis'
+import { SIMPLE } from './lib/simple'
 import { AboutSection } from './scenes/AboutSection'
 import { ContactSection } from './scenes/ContactSection'
 import { HeroPortal } from './scenes/HeroPortal'
@@ -43,9 +44,9 @@ export default function App() {
         <QAInspect />
         <ContactSection />
       </main>
-      <GrainOverlay />
+      {!SIMPLE && <GrainOverlay />}
       <JumpCurtain />
-      <CustomCursor />
+      {!SIMPLE && <CustomCursor />}
     </>
   )
 }

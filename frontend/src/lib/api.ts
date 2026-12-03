@@ -18,7 +18,15 @@ export async function fetchProjects(signal?: AbortSignal): Promise<Project[]> {
 export type ContactPayload = { name: string; email: string; message: string; website: string }
 export type ContactResult = { ok: true } | { ok: false; status: number; detail: string }
 
+/** Clave pública de Web3Forms (los mensajes llegan al email asociado). Es pública por diseño. */
+const WEB3FORMS_KEY = (import.meta.env.VITE_WEB3FORMS_KEY as string | undefined) ?? ''
+
+export const contactConfigured = () => !!(WEB3FORMS_KEY || API_URL)
+
 export async function sendContact(payload: ContactPayload): Promise<ContactResult> {
+  // honeypot lleno = bot: se responde "ok" sin enviar nada
+  if (payload.website) return { ok: true }
+  if (WEB3FORMS_KEY) return sendWeb3Forms(payload)
   if (!API_URL) return { ok: false, status: 0, detail: 'API no configurada' }
   try {
     const res = await fetch(`${API_URL}/contact`, {
@@ -30,6 +38,29 @@ export async function sendContact(payload: ContactPayload): Promise<ContactResul
     const body = await res.json().catch(() => ({}))
     const detail = typeof body.detail === 'string' ? body.detail : 'Error de validación'
     return { ok: false, status: res.status, detail }
+  } catch {
+    return { ok: false, status: 0, detail: 'Sin conexión' }
+  }
+}
+
+/** Web3Forms: formulario → email sin backend propio (sirve en GitHub Pages). */
+async function sendWeb3Forms({ name, email, message }: ContactPayload): Promise<ContactResult> {
+  try {
+    const res = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({
+        access_key: WEB3FORMS_KEY,
+        subject: `Portafolio — mensaje de ${name}`,
+        from_name: 'Portafolio Brax',
+        name,
+        email, // Web3Forms lo usa como reply-to: responder el correo le contesta a quien escribió
+        message,
+      }),
+    })
+    const body = await res.json().catch(() => ({}))
+    if (res.ok && body.success !== false) return { ok: true }
+    return { ok: false, status: res.status, detail: typeof body.message === 'string' ? body.message : 'Error al enviar' }
   } catch {
     return { ok: false, status: 0, detail: 'Sin conexión' }
   }

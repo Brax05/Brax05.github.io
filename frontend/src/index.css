@@ -1,5 +1,14 @@
 @import "tailwindcss";
 
+/* Como motion-safe, pero también se apaga en la vista simple (html.simple) */
+@custom-variant anim {
+  @media (prefers-reduced-motion: no-preference) {
+    &:where(html:not(.simple) *) {
+      @slot;
+    }
+  }
+}
+
 @theme {
   --color-blood: #e10600;
   --color-blood-deep: #7a0300;
@@ -106,8 +115,23 @@
   will-change: transform;
 }
 @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
-  .projects-track {
+  html:not(.simple) .projects-track {
     will-change: transform;
+  }
+}
+
+@keyframes wheel {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  70% {
+    transform: translateY(9px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 0;
   }
 }
 
@@ -118,4 +142,10 @@
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
+}
+html.simple *,
+html.simple *::before,
+html.simple *::after {
+  animation: none !important;
+  transition-duration: 0.01ms !important;
 }

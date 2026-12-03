@@ -2,6 +2,17 @@ import { createContext, useContext, useEffect, useMemo, useState, type ReactNode
 
 const es = {
   header: { brand: 'BRAX — Portafolio', contact: 'Contacto', lang: 'EN' },
+  nav: {
+    jump: 'Ir directo a',
+    index: 'Índice',
+    close: 'Cerrar índice',
+    top: 'Inicio',
+    simple: 'Vista simple',
+    simpleHint: 'sin animaciones, carga rápida',
+    animated: 'Vista animada',
+    animatedHint: 'volver a la versión completa',
+    items: { 'sobre-mi': 'Sobre mí', stack: 'Stack', proyectos: 'Proyectos', qa: 'QA', contacto: 'Contacto' },
+  },
   hero: {
     first: 'Brandon',
     last: 'Muñoz Bugueño',
@@ -9,6 +20,9 @@ const es = {
     degree: 'Ingeniero en Computación & Lic. en Ciencias de la Computación — Universidad de La Serena',
     istqb: 'Preparando ISTQB CTFL 4.0',
     scroll: 'Desliza para cruzar',
+    wheel: 'Usa la rueda del mouse para entrar',
+    swipe: 'Desliza hacia arriba para entrar',
+    more: 'Desliza para ver más',
     portraitAlt: 'Retrato grabado de Brandon “Brax” Muñoz',
   },
   about: {
@@ -73,6 +87,17 @@ type Dict = typeof es
 
 const en: Dict = {
   header: { brand: 'BRAX — Portfolio', contact: 'Contact', lang: 'ES' },
+  nav: {
+    jump: 'Jump to',
+    index: 'Index',
+    close: 'Close index',
+    top: 'Start',
+    simple: 'Simple view',
+    simpleHint: 'no animations, loads fast',
+    animated: 'Animated view',
+    animatedHint: 'back to the full experience',
+    items: { 'sobre-mi': 'About', stack: 'Stack', proyectos: 'Projects', qa: 'QA', contacto: 'Contact' },
+  },
   hero: {
     first: 'Brandon',
     last: 'Muñoz Bugueño',
@@ -80,6 +105,9 @@ const en: Dict = {
     degree: 'Computer Engineer & B.Sc. in Computer Science — Universidad de La Serena',
     istqb: 'Preparing ISTQB CTFL 4.0',
     scroll: 'Scroll to cross',
+    wheel: 'Use your mouse wheel to step in',
+    swipe: 'Swipe up to step in',
+    more: 'Scroll to see more',
     portraitAlt: 'Engraved portrait of Brandon “Brax” Muñoz',
   },
   about: {
