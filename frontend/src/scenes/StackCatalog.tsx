@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import { PlateFigure } from '../components/art/PlateFigures'
-import { AREAS } from '../data/stack'
+import { AREAS, EXTRAS } from '../data/stack'
 import { gsap, MEDIA, useGSAP, type MediaConditions } from '../lib/gsap'
 import { useI18n } from '../lib/i18n'
 
@@ -47,6 +47,7 @@ export function StackCatalog() {
               { clipPath: 'inset(0 0% 0 0)', duration: 0.7, ease: 'power3.out', stagger: 0.07, delay: 0.15, scrollTrigger: st },
             )
           })
+          gsap.from('.plate-extra', { opacity: 0, y: 20, duration: 0.7, ease: 'power3.out', stagger: 0.1, scrollTrigger: { trigger: '.plate-extra', start: 'top 85%' } })
           if (c.full) {
             // parallax por capas: papel 0.3x, lámina 1x
             gsap.fromTo(
@@ -134,6 +135,23 @@ export function StackCatalog() {
                   })}
                 </ol>
               </article>
+            ))}
+          </div>
+
+          {/* ficha: lenguajes, herramientas e idiomas */}
+          <div className="plate-rule h-px bg-ink" />
+          <div className="grid gap-6 py-6 md:grid-cols-3 md:gap-0">
+            {EXTRAS.map((x, i) => (
+              <div key={x.id} className={`plate-extra ${i ? 'md:border-l md:border-ink md:pl-5' : ''} md:pr-5`}>
+                <h3 className="font-display text-xl font-black leading-none [font-variant-ligatures:none]">{x.title[lang]}</h3>
+                <ul className="mt-3 flex flex-wrap gap-2">
+                  {x.items.map((it) => (
+                    <li key={it.es} className="label rounded-full border border-ink px-2.5 py-1">
+                      {it[lang]}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ))}
           </div>
 

@@ -11,7 +11,7 @@ const es = {
     simpleHint: 'sin animaciones, carga rápida',
     animated: 'Vista animada',
     animatedHint: 'volver a la versión completa',
-    items: { 'sobre-mi': 'Sobre mí', stack: 'Stack', proyectos: 'Proyectos', qa: 'QA', contacto: 'Contacto' },
+    items: { 'sobre-mi': 'Sobre mí', experiencia: 'Experiencia', stack: 'Stack', proyectos: 'Proyectos', qa: 'QA', contacto: 'Contacto' },
   },
   hero: {
     first: 'Brandon',
@@ -34,15 +34,16 @@ const es = {
     more: 'Más sobre mí',
     cta: '¿Hablamos?',
   },
+  experience: { kicker: 'Nº 02 — Experiencia', title: 'Experiencia' },
   stack: {
-    kicker: 'Nº 02 — Lámina II · Herramientas',
+    kicker: 'Nº 03 — Lámina II · Herramientas',
     title: 'Stack',
     caption: 'fig. 2 — Instrumentos de trabajo: lo que uso y dónde lo usé.',
     seen: 'Visto en',
     footer: 'Catálogo de herramientas de B. Muñoz',
   },
   projects: {
-    kicker: 'Nº 03 — Proyectos',
+    kicker: 'Nº 04 — Proyectos',
     title: 'Proyectos',
     intro: 'Seis viñetas. Haz click en una para abrir la demo o el código en GitHub.',
     repo: 'Código',
@@ -54,7 +55,7 @@ const es = {
     drag: 'Sigue bajando',
   },
   qa: {
-    kicker: 'Nº 04 — Inspección',
+    kicker: 'Nº 05 — Inspección',
     title: 'QA / Testing',
     body: 'Cada línea pasa por la lupa. Automatizo lo repetible y exploro lo que nadie escribió en el ticket.',
     tools: 'Herramientas',
@@ -65,7 +66,7 @@ const es = {
     cut: '¡Inspección!',
   },
   contact: {
-    kicker: 'Nº 05 — Cierre',
+    kicker: 'Nº 06 — Cierre',
     title: 'Hablemos',
     body: '¿Proyecto web, testing o algo que todavía no tiene nombre? Escríbeme.',
     name: 'Nombre',
@@ -103,7 +104,7 @@ const en: Dict = {
     simpleHint: 'no animations, loads fast',
     animated: 'Animated view',
     animatedHint: 'back to the full experience',
-    items: { 'sobre-mi': 'About', stack: 'Stack', proyectos: 'Projects', qa: 'QA', contacto: 'Contact' },
+    items: { 'sobre-mi': 'About', experiencia: 'Experience', stack: 'Stack', proyectos: 'Projects', qa: 'QA', contacto: 'Contact' },
   },
   hero: {
     first: 'Brandon',
@@ -126,15 +127,16 @@ const en: Dict = {
     more: 'More about me',
     cta: 'Let’s talk',
   },
+  experience: { kicker: 'Nº 02 — Experience', title: 'Experience' },
   stack: {
-    kicker: 'Nº 02 — Plate II · Tools',
+    kicker: 'Nº 03 — Plate II · Tools',
     title: 'Stack',
     caption: 'fig. 2 — Tools of the trade: what I use and where I used it.',
     seen: 'Seen in',
     footer: 'Catalogue of tools — B. Muñoz',
   },
   projects: {
-    kicker: 'Nº 03 — Projects',
+    kicker: 'Nº 04 — Projects',
     title: 'Projects',
     intro: 'Six panels. Click one to open the live demo or the code on GitHub.',
     repo: 'Code',
@@ -146,7 +148,7 @@ const en: Dict = {
     drag: 'Keep scrolling',
   },
   qa: {
-    kicker: 'Nº 04 — Inspection',
+    kicker: 'Nº 05 — Inspection',
     title: 'QA / Testing',
     body: 'Every line goes under the lens. I automate what repeats and explore what nobody wrote in the ticket.',
     tools: 'Tools',
@@ -157,7 +159,7 @@ const en: Dict = {
     cut: 'Inspection!',
   },
   contact: {
-    kicker: 'Nº 05 — Closing',
+    kicker: 'Nº 06 — Closing',
     title: 'Let’s talk',
     body: 'Web project, testing, or something that doesn’t have a name yet? Write to me.',
     name: 'Name',

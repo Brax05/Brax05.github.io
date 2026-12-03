@@ -31,26 +31,6 @@ const Frontend = ({ c }: { c: string }) => (
   </Fig>
 )
 
-const Backend = ({ c }: { c: string }) => (
-  <Fig>
-    {[16, 46, 76].map((y, i) => (
-      <g key={y}>
-        <rect x="34" y={y} width="88" height="26" fill="#F4F1EA" strokeWidth="2.4" />
-        <rect x="34" y={y} width="20" height="26" fill="url(#hatch-dense)" strokeWidth="0" />
-        <circle cx="106" cy={y + 13} r="4" fill={i === 1 ? c : '#0A0A0A'} strokeWidth="1.4" />
-        <line x1="62" y1={y + 9} x2="92" y2={y + 9} strokeWidth="1.4" />
-        <line x1="62" y1={y + 17} x2="84" y2={y + 17} strokeWidth="1.4" />
-      </g>
-    ))}
-    {/* base de datos */}
-    <path d="M140 34L140 92C140 100 176 100 176 92L176 34" fill="#F4F1EA" strokeWidth="2.4" />
-    <path d="M140 34L140 92C140 100 158 100 158 98L158 36Z" fill="url(#hatch)" stroke="none" />
-    <ellipse cx="158" cy="34" rx="18" ry="6" fill="#F4F1EA" strokeWidth="2.4" />
-    <path d="M140 54C140 61 176 61 176 54M140 74C140 81 176 81 176 74" strokeWidth="1.6" />
-    <path d="M122 59L140 59" strokeWidth="2" strokeDasharray="3 3" />
-  </Fig>
-)
-
 const Testing = ({ c }: { c: string }) => (
   <Fig>
     <rect x="36" y="12" width="92" height="100" fill="#F4F1EA" strokeWidth="2.6" />
@@ -84,7 +64,38 @@ const Games = ({ c }: { c: string }) => (
   </Fig>
 )
 
+const AI = ({ c }: { c: string }) => (
+  <Fig>
+    {/* chip con patas */}
+    <rect x="28" y="30" width="62" height="62" fill="#F4F1EA" strokeWidth="2.6" />
+    <rect x="40" y="42" width="38" height="38" fill="url(#hatch-dense)" strokeWidth="1.6" />
+    <rect x="50" y="52" width="18" height="18" fill={c} strokeWidth="1.6" />
+    <g strokeWidth="2">
+      {[40, 52, 64, 76].map((v) => (
+        <g key={v}>
+          <line x1={v + 2} y1="22" x2={v + 2} y2="30" />
+          <line x1={v + 2} y1="92" x2={v + 2} y2="100" />
+          <line x1="20" y1={v + 2} x2="28" y2={v + 2} />
+          <line x1="90" y1={v + 2} x2="98" y2={v + 2} />
+        </g>
+      ))}
+    </g>
+    {/* respuesta estructurada */}
+    <path d="M112 16H182V68H138L124 82L126 68H112Z" fill="#F4F1EA" strokeWidth="2.6" />
+    <text x="122" y="40" fill="#0A0A0A" stroke="none" fontFamily="JetBrains Mono, monospace" fontWeight="700" fontSize="16">
+      {'{ }'}
+    </text>
+    <g strokeWidth="1.8">
+      <line x1="150" y1="34" x2="172" y2="34" />
+      <line x1="122" y1="52" x2="168" y2="52" />
+    </g>
+    <circle cx="160" cy="96" r="9" fill={c} strokeWidth="2" />
+    <circle cx="182" cy="104" r="5" fill="#F4F1EA" strokeWidth="1.8" />
+    <path d="M98 64C120 74 134 88 151 94M169 98L178 102" fill="none" strokeWidth="1.8" strokeDasharray="3 3" />
+  </Fig>
+)
+
 export function PlateFigure({ area }: { area: Area }) {
-  const C = { frontend: Frontend, backend: Backend, testing: Testing, games: Games }[area.id]
+  const C = { web: Frontend, ai: AI, testing: Testing, mobile: Games }[area.id]
   return <C c={area.color} />
 }

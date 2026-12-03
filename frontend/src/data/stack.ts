@@ -10,7 +10,7 @@ export type Tech = {
 }
 
 export type Area = {
-  id: 'frontend' | 'backend' | 'testing' | 'games'
+  id: 'web' | 'ai' | 'testing' | 'mobile'
   fig: string
   title: L
   color: string
@@ -19,30 +19,31 @@ export type Area = {
 
 const PORTFOLIO = 'Portafolio'
 
+/** Lámina principal: cuatro áreas ilustradas. */
 export const AREAS: Area[] = [
   {
-    id: 'frontend',
+    id: 'web',
     fig: 'a',
-    title: { es: 'Frontend', en: 'Frontend' },
+    title: { es: 'Web y backend', en: 'Web & backend' },
     color: ACCENT.cyan,
     items: [
-      { name: 'React', desc: { es: 'SPAs y PWAs con estado bien modelado.', en: 'SPAs and PWAs with well-modelled state.' }, seen: ['Gasify66', 'Simulador', 'Web ULS'] },
+      { name: 'React · Next.js', desc: { es: 'SPAs, PWAs y apps con SSR.', en: 'SPAs, PWAs and SSR apps.' }, seen: ['Gasify66', 'Microverse', 'Simulador', 'Web ULS'] },
       { name: 'TypeScript', desc: { es: 'Tipos estrictos de punta a punta.', en: 'Strict types end to end.' }, seen: ['Gasify66', 'Simulador', 'Web ULS'] },
-      { name: 'Tailwind', desc: { es: 'Sistemas de diseño con tokens.', en: 'Token-based design systems.' }, seen: ['Web ULS', PORTFOLIO] },
-      { name: 'GSAP', desc: { es: 'Animación y scroll storytelling.', en: 'Animation and scroll storytelling.' }, seen: [PORTFOLIO] },
+      { name: 'Tailwind CSS', desc: { es: 'Sistemas de diseño con tokens.', en: 'Token-based design systems.' }, seen: ['Web ULS', PORTFOLIO] },
+      { name: 'FastAPI', desc: { es: 'APIs tipadas con Pydantic.', en: 'Typed APIs with Pydantic.' }, seen: ['Simulador', PORTFOLIO] },
+      { name: 'Supabase', desc: { es: 'Postgres con Row Level Security.', en: 'Postgres with Row Level Security.' }, seen: ['Gasify66', 'Microverse', 'Web ULS'] },
+      { name: 'APIs REST · WebSocket', desc: { es: 'Contratos claros y datos en tiempo real.', en: 'Clear contracts and real-time data.' } },
     ],
   },
   {
-    id: 'backend',
+    id: 'ai',
     fig: 'b',
-    title: { es: 'Backend & datos', en: 'Backend & data' },
+    title: { es: 'IA', en: 'AI' },
     color: ACCENT.yolk,
     items: [
-      { name: 'Python', desc: { es: 'Backend, automatización y escritorio.', en: 'Backend, automation and desktop.' }, seen: ['Cloe', 'Simulador', 'Robot X3'] },
-      { name: 'FastAPI', desc: { es: 'APIs tipadas con Pydantic.', en: 'Typed APIs with Pydantic.' }, seen: ['Simulador', PORTFOLIO] },
-      { name: 'Supabase', desc: { es: 'Postgres con Row Level Security.', en: 'Postgres with Row Level Security.' }, seen: ['Gasify66', 'Microverse', 'Web ULS'] },
-      { name: 'PyQt6', desc: { es: 'Apps de escritorio.', en: 'Desktop apps.' }, seen: ['Cloe'] },
-      { name: 'LLMs', desc: { es: 'Modelos locales con Ollama y Gemini, agentes y voz.', en: 'Local models with Ollama and Gemini, agents and voice.' }, seen: ['Gasify66', 'Simulador', 'Cloe', 'Robot X3'] },
+      { name: 'LLMs locales · Ollama', desc: { es: 'Modelos en la propia máquina, agentes y voz.', en: 'On-device models, agents and voice.' }, seen: ['Cloe', 'Simulador', 'Robot X3'] },
+      { name: 'Salida estructurada', desc: { es: 'Respuestas validadas con JSON Schema.', en: 'Responses validated with JSON Schema.' } },
+      { name: 'APIs de IA', desc: { es: 'Integración con Groq y Gemini.', en: 'Integrations with Groq and Gemini.' }, seen: ['Cloe'] },
     ],
   },
   {
@@ -52,43 +53,70 @@ export const AREAS: Area[] = [
     color: ACCENT.acid,
     items: [
       { name: 'Playwright', desc: { es: 'E2E en desktop y móvil.', en: 'E2E on desktop and mobile.' }, seen: ['Gasify66', PORTFOLIO] },
-      { name: 'Pytest', desc: { es: 'Tests de API y lógica de negocio.', en: 'API and business-logic tests.' }, seen: [PORTFOLIO] },
+      { name: 'Vitest', desc: { es: 'Tests unitarios y de componentes.', en: 'Unit and component tests.' } },
+      { name: 'pytest', desc: { es: 'Tests de API y lógica de negocio.', en: 'API and business-logic tests.' }, seen: [PORTFOLIO] },
       { name: 'Diseño de casos', desc: { es: 'Particiones, valores límite, exploratorio.', en: 'Partitions, boundary values, exploratory.' } },
       { name: 'ISTQB CTFL 4.0', desc: { es: 'Certificación en curso.', en: 'Certification in progress.' } },
     ],
   },
   {
-    id: 'games',
+    id: 'mobile',
     fig: 'd',
-    title: { es: '3D, móvil & robótica', en: '3D, mobile & robotics' },
+    title: { es: 'Móvil y juegos', en: 'Mobile & games' },
     color: ACCENT.blood,
     items: [
-      { name: 'Unity', desc: { es: 'Juegos y apps 3D.', en: 'Games and 3D apps.' }, seen: ['Microverse'] },
-      { name: 'C#', desc: { es: 'Lógica de apps y herramientas en Unity.', en: 'App logic and tools in Unity.' }, seen: ['Microverse'] },
-      { name: 'AR', desc: { es: 'Realidad aumentada en Android.', en: 'Augmented reality on Android.' }, seen: ['Microverse'] },
-      { name: 'Android · Java', desc: { es: 'Apps nativas accesibles y offline.', en: 'Accessible, offline native apps.' } },
-      { name: 'ROS · Jetson', desc: { es: 'Robótica con LLM local en el borde.', en: 'Robotics with an on-device LLM.' }, seen: ['Robot X3'] },
+      { name: 'Unity · C#', desc: { es: 'Apps y juegos 3D.', en: '3D apps and games.' }, seen: ['Microverse'] },
+      { name: 'Realidad aumentada', desc: { es: 'Visores AR en Android.', en: 'AR viewers on Android.' }, seen: ['Microverse'] },
+      { name: 'Android', desc: { es: 'Builds AAB y publicación en Google Play.', en: 'AAB builds and Google Play releases.' }, seen: ['Microverse'] },
+      { name: 'Firebase', desc: { es: 'Servicios en la nube para apps.', en: 'Cloud services for apps.' } },
+    ],
+  },
+]
+
+/** Ficha bajo la lámina: listas cortas sin ilustración. */
+export const EXTRAS: { id: string; title: L; items: L[] }[] = [
+  {
+    id: 'lenguajes',
+    title: { es: 'Lenguajes', en: 'Languages' },
+    items: ['TypeScript', 'JavaScript', 'Python', 'C#', 'Java', 'SQL'].map((x) => ({ es: x, en: x })),
+  },
+  {
+    id: 'herramientas',
+    title: { es: 'Herramientas', en: 'Tools' },
+    items: ['Git', 'GitHub Actions', 'Docker', 'AWS', 'Linux', 'Jira'].map((x) => ({ es: x, en: x })),
+  },
+  {
+    id: 'idiomas',
+    title: { es: 'Idiomas', en: 'Spoken languages' },
+    items: [
+      { es: 'Español — nativo', en: 'Spanish — native' },
+      { es: 'Inglés — básico', en: 'English — basic' },
     ],
   },
 ]
 
 const ALIASES: Record<string, Area['id']> = {
-  'c#': 'games',
-  android: 'games',
-  java: 'games',
-  tts: 'games',
-  ros: 'games',
-  jetson: 'games',
-  'c++': 'games',
-  pwa: 'frontend',
-  'next.js': 'frontend',
-  'panel web': 'frontend',
-  web: 'frontend',
-  ollama: 'backend',
-  gemini: 'backend',
-  whisper: 'backend',
-  llm: 'backend',
-  'mercado pago': 'backend',
+  react: 'web',
+  'next.js': 'web',
+  tailwind: 'web',
+  'mercado pago': 'web',
+  python: 'web',
+  'panel web': 'web',
+  web: 'web',
+  ollama: 'ai',
+  gemini: 'ai',
+  groq: 'ai',
+  whisper: 'ai',
+  llm: 'ai',
+  unity: 'mobile',
+  'c#': 'mobile',
+  ar: 'mobile',
+  android: 'mobile',
+  java: 'mobile',
+  tts: 'mobile',
+  ros: 'mobile',
+  jetson: 'mobile',
+  'c++': 'mobile',
 }
 
 /** Color de acento para un chip de tecnología (sólo para destacar). */

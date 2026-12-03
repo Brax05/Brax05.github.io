@@ -10,6 +10,7 @@ portafolio/
 │   │   ├── scenes/           Una escena por sección
 │   │   │   ├── HeroPortal.tsx      1 · portal circular (02) → disolución por líneas (03)
 │   │   │   ├── AboutSection.tsx    2 · sobre mí, título erosionado + nota
+│   │   │   ├── ExperienceSection.tsx  · experiencia laboral (línea de tiempo)
 │   │   │   ├── StackCatalog.tsx    3 · lámina de catálogo: herramientas por área
 │   │   │   ├── ProjectsPanels.tsx  4 · viñetas manga en scroll horizontal; click → demo o GitHub
 │   │   │   ├── QAInspect.tsx       5 · corte con speed lines + lupa sobre código

@@ -9,6 +9,7 @@ import { initLenis } from './lib/lenis'
 import { SIMPLE } from './lib/simple'
 import { AboutSection } from './scenes/AboutSection'
 import { ContactSection } from './scenes/ContactSection'
+import { ExperienceSection } from './scenes/ExperienceSection'
 import { HeroPortal } from './scenes/HeroPortal'
 import { ProjectsPanels } from './scenes/ProjectsPanels'
 import { QAInspect } from './scenes/QAInspect'
@@ -39,6 +40,7 @@ export default function App() {
       <main>
         <HeroPortal />
         <AboutSection />
+        <ExperienceSection />
         <StackCatalog />
         <ProjectsPanels />
         <QAInspect />
