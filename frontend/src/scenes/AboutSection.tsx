@@ -43,14 +43,14 @@ export function AboutSection() {
   return (
     <section ref={section} id="sobre-mi" className="relative overflow-hidden bg-ink px-4 py-24 text-bone md:px-10 md:py-36" aria-labelledby="about-title">
       <div aria-hidden="true" className="about-texture hatch-bone pointer-events-none absolute inset-x-0 -inset-y-[12%]" />
-      <div className="relative mx-auto grid max-w-[1400px] gap-10 md:grid-cols-[1.4fr_1fr] md:items-end">
+      <div className="relative mx-auto grid max-w-[1680px] gap-10 md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] md:items-end xl:gap-14">
         <div>
           <p className="about-reveal label text-blood">{t.about.kicker}</p>
-          <h2 id="about-title" className="about-reveal display mt-3 text-[15vw] md:text-[8.5vw]">
+          <h2 id="about-title" className="about-reveal display mt-3 text-[15vw] md:text-[7.4vw] xl:text-[6.6vw] 2xl:text-[min(6.6vw,140px)]">
             {t.about.title}
           </h2>
         </div>
-        <div className="flex flex-col gap-6 sm:flex-row sm:items-end md:flex-col md:items-start lg:flex-row lg:items-end">
+        <div className="flex flex-col gap-6 sm:flex-row sm:items-end md:flex-col md:items-start xl:flex-row xl:items-end">
           {/* retrato con tratamiento de grabado: duotono rojo/negro + tramado; hover = foto original */}
           <figure className="about-reveal group w-44 shrink-0 md:w-52">
             <div className="relative aspect-square overflow-hidden border-[4px] border-bone shadow-[8px_8px_0_#E10600]">
@@ -71,8 +71,8 @@ export function AboutSection() {
               <span>fig. 1</span>
             </figcaption>
           </figure>
-          <div className="about-reveal note max-w-md">
-            <p className="text-base leading-relaxed">{t.about.body}</p>
+          <div className="about-reveal note w-full max-w-xl p-5 md:p-6 xl:min-w-0 xl:flex-1">
+            <p className="text-base leading-relaxed md:text-lg">{t.about.body}</p>
             <p className="label mt-4 opacity-70">↳ {t.about.location}</p>
           </div>
         </div>
