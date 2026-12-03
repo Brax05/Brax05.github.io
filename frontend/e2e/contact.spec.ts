@@ -44,7 +44,8 @@ test('“Volver al inicio” salta al Hero desde el final', async ({ page }) => 
 test('TC-03 el formulario envía a Web3Forms (simulado) y confirma', async ({ page }) => {
   let sent: Record<string, string> | null = null
   await page.route('https://api.web3forms.com/submit', async (route) => {
-    sent = route.request().postDataJSON()
+    const raw = route.request().postData() ?? ''
+    sent = Object.fromEntries([...raw.matchAll(/name="([^"]+)"\r\n\r\n([^\r]*)/g)].map((m) => [m[1], m[2]]))
     await route.fulfill({ json: { success: true, message: 'Email sent successfully!' } })
   })
   await page.goto('/')

@@ -46,18 +46,15 @@ export async function sendContact(payload: ContactPayload): Promise<ContactResul
 /** Web3Forms: formulario → email sin backend propio (sirve en GitHub Pages). */
 async function sendWeb3Forms({ name, email, message }: ContactPayload): Promise<ContactResult> {
   try {
-    const res = await fetch('https://api.web3forms.com/submit', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({
-        access_key: WEB3FORMS_KEY,
-        subject: `Portafolio — mensaje de ${name}`,
-        from_name: 'Portafolio Brax',
-        name,
-        email, // Web3Forms lo usa como reply-to: responder el correo le contesta a quien escribió
-        message,
-      }),
-    })
+    // FormData = "simple request" de CORS: sin preflight OPTIONS (Cloudflare de Web3Forms lo rechaza a veces)
+    const form = new FormData()
+    form.append('access_key', WEB3FORMS_KEY)
+    form.append('subject', `Portafolio — mensaje de ${name}`)
+    form.append('from_name', 'Portafolio Brax')
+    form.append('name', name)
+    form.append('email', email) // Web3Forms lo usa como reply-to: responder el correo le contesta a quien escribió
+    form.append('message', message)
+    const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: form })
     const body = await res.json().catch(() => ({}))
     if (res.ok && body.success !== false) return { ok: true }
     return { ok: false, status: res.status, detail: typeof body.message === 'string' ? body.message : 'Error al enviar' }
