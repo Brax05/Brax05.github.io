@@ -1,0 +1,22 @@
+# dependencias y builds
+node_modules/
+dist/
+.venv/
+__pycache__/
+.pytest_cache/
+test-results/
+playwright-report/
+
+# secretos
+.env
+.env.*
+!.env.example
+
+# material de referencia privado (no es parte del sitio)
+gifs_referencia_portafolio/
+PROMPT_portafolio_brax.md
+
+# editor / sistema
+.vscode/
+.idea/
+.DS_Store

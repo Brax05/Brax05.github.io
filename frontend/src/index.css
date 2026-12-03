@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+@theme {
+  --color-blood: #e10600;
+  --color-blood-deep: #7a0300;
+  --color-ink: #0a0a0a;
+  --color-bone: #f4f1ea;
+  --color-yolk: #f5d90a;
+  --color-cyanx: #1fa4e0;
+  --color-acid: #2fd36b;
+
+  --font-display: "Playfair Display SC", "Bodoni Moda", Georgia, serif;
+  --font-sans: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background: var(--color-ink);
+    color: var(--color-bone);
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+  ::selection {
+    background: var(--color-blood);
+    color: var(--color-bone);
+  }
+  /* El cursor custom sólo reemplaza al nativo en punteros finos */
+  @media (pointer: fine) {
+    html.has-cursor,
+    html.has-cursor * {
+      cursor: none !important;
+    }
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-yolk);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  /* Sans grotesca pequeña en mayúsculas, tracking amplio */
+  .label {
+    font-family: var(--font-sans);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    line-height: 1.6;
+  }
+  .label-lg {
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+  /* Serif display "rota" */
+  .display {
+    font-family: var(--font-display);
+    font-weight: 900;
+    line-height: 0.82;
+    letter-spacing: -0.02em;
+    filter: url(#erosion);
+  }
+  /* Tarjeta blanca tipo "nota" */
+  .note {
+    background: var(--color-bone);
+    color: var(--color-ink);
+    border: 1px solid rgb(10 10 10 / 0.85);
+    box-shadow: 3px 3px 0 rgb(10 10 10 / 0.9);
+    padding: 10px 14px;
+  }
+  .hatch-red {
+    background-image: repeating-linear-gradient(90deg, transparent 0 3px, rgb(122 3 0 / 0.28) 3px 4px);
+  }
+  .hatch-ink {
+    background-image: repeating-linear-gradient(90deg, transparent 0 3px, rgb(10 10 10 / 0.9) 3px 4px);
+  }
+  .hatch-bone {
+    background-image: repeating-linear-gradient(90deg, transparent 0 4px, rgb(244 241 234 / 0.07) 4px 5px);
+  }
+}
+
+/*
+ * GSAP mueve estos elementos con transform desde JS en cada frame. Sin capa propia
+ * Chrome los vuelve a rasterizar —y a recalcular sus filtros SVG— frame a frame;
+ * con will-change se rasterizan una vez y la GPU sólo los desplaza.
+ */
+.hero-title,
+.hero-arch,
+.hero-ring,
+.hero-portrait,
+.about-texture,
+.plate-paper,
+.projects-bg,
+.panel-art,
+.qa-speed,
+.qa-cut-title,
+.qa-cut-a,
+.qa-cut-b,
+.contact-title {
+  will-change: transform;
+}
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .projects-track {
+    will-change: transform;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
