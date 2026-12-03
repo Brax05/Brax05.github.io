@@ -81,6 +81,11 @@ const es = {
     invalidEmail: 'Email inválido',
     shortMessage: 'Cuéntame un poco más (mín. 10 caracteres)',
     footer: 'Hecho con React, GSAP y tinta.',
+    direct: 'O contáctame directo',
+    emailLabel: 'Email',
+    phoneLabel: 'Teléfono',
+    copy: 'Copiar',
+    copied: 'Copiado ✓',
     backToTop: 'Volver al inicio',
   },
 }
@@ -168,6 +173,11 @@ const en: Dict = {
     invalidEmail: 'Invalid email',
     shortMessage: 'Tell me a bit more (min. 10 characters)',
     footer: 'Made with React, GSAP and ink.',
+    direct: 'Or reach me directly',
+    emailLabel: 'Email',
+    phoneLabel: 'Phone',
+    copy: 'Copy',
+    copied: 'Copied ✓',
     backToTop: 'Back to top',
   },
 }

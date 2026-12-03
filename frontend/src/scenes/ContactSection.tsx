@@ -1,6 +1,8 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { InkArrowUp } from '../components/art/InkArrow'
+import { DirectContact } from '../components/ui/DirectContact'
+import { EMAIL } from '../data/contact'
 import { sendContact } from '../lib/api'
 import { gsap, MEDIA, useGSAP, type MediaConditions } from '../lib/gsap'
 import { useI18n } from '../lib/i18n'
@@ -56,6 +58,7 @@ export function ContactSection() {
         <p className="contact-lede mt-8 max-w-md text-base font-medium text-bone/85 md:text-lg">{t.contact.body}</p>
       </div>
 
+      <DirectContact />
       <ContactForm />
 
       {/* volver al inicio: salta con cortina en vez de recorrer todas las escenas */}
@@ -75,6 +78,9 @@ export function ContactSection() {
         <p className="label">© 2026 Brandon “Brax” Muñoz Bugueño</p>
         <a href="https://github.com/Brax05" target="_blank" rel="noreferrer" className="label-lg border-b border-bone hover:text-blood">
           GitHub / Brax05 ↗
+        </a>
+        <a href={`mailto:${EMAIL}`} className="label-lg border-b border-bone hover:text-blood">
+          {EMAIL}
         </a>
         <p className="label text-bone/60">{t.contact.footer}</p>
       </footer>
@@ -118,7 +124,7 @@ function ContactForm() {
 
   return (
     <div className="px-4 pb-20 pt-4 md:px-10">
-      <form noValidate onSubmit={onSubmit} className="note mx-auto grid max-w-2xl gap-6 p-6 md:grid-cols-2 md:p-10" style={{ boxShadow: '8px 8px 0 #E10600' }}>
+      <form noValidate onSubmit={onSubmit} className="note mx-auto grid max-w-3xl gap-6 p-6 md:grid-cols-2 md:p-10" style={{ boxShadow: '8px 8px 0 #E10600' }}>
         {/* honeypot: los humanos no lo ven */}
         <label className="absolute -left-[9999px]" aria-hidden="true">
           Website
