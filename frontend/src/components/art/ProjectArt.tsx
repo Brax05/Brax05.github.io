@@ -172,36 +172,6 @@ const CarreraULS = () => (
   </Frame>
 )
 
-const Namisok = () => (
-  <Frame>
-    <rect width="400" height="300" fill="url(#hatch)" opacity="0.14" stroke="none" />
-    <rect x="130" y="20" width="140" height="264" rx="18" fill="#0A0A0A" strokeWidth="3" />
-    <rect x="142" y="40" width="116" height="226" rx="4" fill="#F4F1EA" strokeWidth="1.5" />
-    {/* tablero de pictogramas */}
-    {[0, 1, 2].map((r) =>
-      [0, 1].map((c) => {
-        const x = 152 + c * 54
-        const y = 52 + r * 58
-        const hl = r === 1 && c === 0
-        return (
-          <g key={`${r}${c}`}>
-            <rect x={x} y={y} width="46" height="48" fill={hl ? '#F5D90A' : '#F4F1EA'} strokeWidth="2" />
-            <circle cx={x + 23} cy={y + 20} r="9" fill={hl ? '#F4F1EA' : 'url(#hatch)'} strokeWidth="1.6" />
-            <line x1={x + 10} y1={y + 39} x2={x + 36} y2={y + 39} strokeWidth="1.6" />
-          </g>
-        )
-      }),
-    )}
-    <rect x="152" y="230" width="96" height="24" rx="12" fill="#0A0A0A" stroke="none" />
-    {/* ondas de voz */}
-    <path d="M286 120C300 134 300 158 286 172M302 104C326 128 326 164 302 188M318 88C352 122 352 170 318 204" fill="none" strokeWidth="3" stroke="#E10600" />
-    <path d="M60 110L112 110L112 150L80 150L68 162L70 150L60 150Z" fill="#F4F1EA" strokeWidth="2.4" />
-    <text x="86" y="136" textAnchor="middle" fill="#0A0A0A" stroke="none" fontFamily="Playfair Display SC, serif" fontWeight="900" fontSize="16">
-      ¡Hola!
-    </text>
-  </Frame>
-)
-
 const Gasify = () => (
   <Frame>
     {/* pizarra técnica: cuadrícula + red de cañerías a escala */}
@@ -247,7 +217,6 @@ const ART: Record<string, () => ReactNode> = {
   'swarm-simulator': Swarm,
   'robot-x3': Robot,
   'carrera-uls': CarreraULS,
-  namisok: Namisok,
 }
 
 export function ProjectArt({ slug, imageUrl, title }: { slug: string; imageUrl?: string | null; title: string }) {

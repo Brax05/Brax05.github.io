@@ -66,7 +66,7 @@ export const AREAS: Area[] = [
       { name: 'Unity', desc: { es: 'Juegos y apps 3D.', en: 'Games and 3D apps.' }, seen: ['Microverse'] },
       { name: 'C#', desc: { es: 'Lógica de apps y herramientas en Unity.', en: 'App logic and tools in Unity.' }, seen: ['Microverse'] },
       { name: 'AR', desc: { es: 'Realidad aumentada en Android.', en: 'Augmented reality on Android.' }, seen: ['Microverse'] },
-      { name: 'Android · Java', desc: { es: 'Apps nativas accesibles y offline.', en: 'Accessible, offline native apps.' }, seen: ['Namisok'] },
+      { name: 'Android · Java', desc: { es: 'Apps nativas accesibles y offline.', en: 'Accessible, offline native apps.' } },
       { name: 'ROS · Jetson', desc: { es: 'Robótica con LLM local en el borde.', en: 'Robotics with an on-device LLM.' }, seen: ['Robot X3'] },
     ],
   },

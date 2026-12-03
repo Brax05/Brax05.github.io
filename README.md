@@ -26,7 +26,7 @@ portafolio/
 ├── backend/                  FastAPI: GET /projects · POST /contact (+ Pytest)
 ├── supabase/
 │   ├── migrations/…_init.sql Tablas, CHECKs, RLS y privilegios
-│   └── seed.sql              Los 7 proyectos
+│   └── seed.sql              Los 6 proyectos
 ├── tools/engrave.py          Foto → retrato grabado en líneas (frontend/src/assets/brax-engraved.webp)
 └── render.yaml               Blueprint del backend en Render
 ```

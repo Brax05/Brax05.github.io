@@ -99,18 +99,6 @@ const PROJECTS: Project[] = [
     demo_url: 'https://propuesta-de-pagina-web-carrera-de-eight.vercel.app/',
     order: 4,
   },
-  {
-    id: 6,
-    slug: 'namisok',
-    title: 'Namisok (AAC)',
-    description:
-      'App Android de comunicación aumentativa para personas con dificultades de habla: tablero de pictogramas, texto a voz y frases rápidas, 100 % offline.',
-    description_en:
-      'Android augmentative-communication app for people with speech difficulties: pictogram board, text-to-speech and quick phrases, fully offline.',
-    stack: ['Java', 'Android', 'TTS'],
-    repo_url: `${GH}/Aplicacion-de-Asistencia-Comunicativa-AAC-TTS-`,
-    order: 7,
-  },
 ]
 
 export const FALLBACK_PROJECTS: Project[] = [...PROJECTS].sort((a, b) => a.order - b.order)

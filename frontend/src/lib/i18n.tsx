@@ -44,7 +44,7 @@ const es = {
   projects: {
     kicker: 'Nº 03 — Proyectos',
     title: 'Proyectos',
-    intro: 'Siete viñetas. Haz click en una para abrir la demo o el código en GitHub.',
+    intro: 'Seis viñetas. Haz click en una para abrir la demo o el código en GitHub.',
     repo: 'Código',
     demo: 'Demo',
     openDemo: 'Ver demo ↗',
@@ -131,7 +131,7 @@ const en: Dict = {
   projects: {
     kicker: 'Nº 03 — Projects',
     title: 'Projects',
-    intro: 'Seven panels. Click one to open the live demo or the code on GitHub.',
+    intro: 'Six panels. Click one to open the live demo or the code on GitHub.',
     repo: 'Code',
     demo: 'Demo',
     openDemo: 'Open demo ↗',

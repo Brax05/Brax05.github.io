@@ -1,6 +1,6 @@
 -- Datos iniciales (mantener en sincronía con frontend/src/data/projects.ts)
 -- Al hacer click en una viñeta se abre demo_url si existe; si no, repo_url.
-delete from public.projects where slug in ('cotizapro', 'gas-sec', 'stars-remaining', 'naufragos');
+delete from public.projects where slug in ('cotizapro', 'gas-sec', 'stars-remaining', 'naufragos', 'namisok');
 
 insert into public.projects (slug, title, description, description_en, stack, repo_url, demo_url, sort_order) values
   ('gasify66', 'Gasify66',
@@ -32,12 +32,7 @@ insert into public.projects (slug, title, description, description_en, stack, re
    'Propuesta de sitio para la Escuela de Ingeniería en Computación de la Universidad de La Serena: noticias, estudiantes, malla curricular y contacto.',
    'Proposed site for the Computer Engineering school at Universidad de La Serena: news, students, curriculum and contact.',
    array['React','TypeScript','Tailwind','Supabase'],
-   'https://github.com/Brax05/Propuesta-P-gina-Web-Carrera-Computaci-n', 'https://propuesta-de-pagina-web-carrera-de-eight.vercel.app/', 4),
-  ('namisok', 'Namisok (AAC)',
-   'App Android de comunicación aumentativa para personas con dificultades de habla: tablero de pictogramas, texto a voz y frases rápidas, 100 % offline.',
-   'Android augmentative-communication app for people with speech difficulties: pictogram board, text-to-speech and quick phrases, fully offline.',
-   array['Java','Android','TTS'],
-   'https://github.com/Brax05/Aplicacion-de-Asistencia-Comunicativa-AAC-TTS-', null, 7)
+   'https://github.com/Brax05/Propuesta-P-gina-Web-Carrera-Computaci-n', 'https://propuesta-de-pagina-web-carrera-de-eight.vercel.app/', 4)
 on conflict (slug) do update set
   title = excluded.title, description = excluded.description, description_en = excluded.description_en,
   stack = excluded.stack, repo_url = excluded.repo_url, demo_url = excluded.demo_url, sort_order = excluded.sort_order;
