@@ -87,6 +87,10 @@ export const ABOUT_BLOCKS: AboutBlock[] = [
     title: { es: 'Formación', en: 'Education' },
     kind: 'timeline',
     items: [
+      {
+        title: { es: 'Técnico de Nivel Medio en Programación', en: 'Programming Technician (technical high school)' },
+        detail: { es: 'Enseñanza media técnico-profesional', en: 'Vocational secondary education' },
+      },
       { title: { es: 'Ingeniería en Computación', en: 'Computer Engineering' }, detail: { es: 'Universidad de La Serena', en: 'Universidad de La Serena' } },
       {
         title: { es: 'Lic. en Ciencias de la Computación', en: 'B.Sc. in Computer Science' },
@@ -96,6 +100,7 @@ export const ABOUT_BLOCKS: AboutBlock[] = [
         title: { es: 'Pasantía en robótica', en: 'Robotics internship' },
         detail: { es: 'LLM local en un ROSMASTER X3 Plus con NVIDIA Jetson', en: 'Local LLM on a ROSMASTER X3 Plus with NVIDIA Jetson' },
       },
+      { title: { es: 'Certificado en Unity', en: 'Unity certificate' } },
       { title: { es: 'ISTQB CTFL 4.0', en: 'ISTQB CTFL 4.0' }, detail: { es: 'En curso', en: 'In progress' } },
     ],
   },
