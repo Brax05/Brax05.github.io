@@ -1,5 +1,6 @@
 import { useRef } from 'react'
 import portrait from '../assets/brax.webp'
+import { AboutBlocks } from '../components/ui/AboutBlocks'
 import { gsap, MEDIA, useGSAP, type MediaConditions } from '../lib/gsap'
 import { useI18n } from '../lib/i18n'
 
@@ -23,7 +24,21 @@ export function AboutSection() {
           gsap.fromTo(
             '.about-reveal',
             { clipPath: 'inset(0 100% 0 0)' },
-            { clipPath: 'inset(0 0% 0 0)', duration: 1, ease: 'power3.out', stagger: 0.12, scrollTrigger: st },
+            // clearProps: un clip-path final recortaría las sombras desplazadas de la foto y la nota
+            { clipPath: 'inset(0 0% 0 0)', duration: 1, ease: 'power3.out', stagger: 0.12, scrollTrigger: st, clearProps: 'clipPath' },
+          )
+          gsap.fromTo(
+            '.about-card',
+            { clipPath: 'inset(0 0 100% 0)', y: 40 },
+            {
+              clipPath: 'inset(0 0 0% 0)',
+              y: 0,
+              duration: 0.9,
+              ease: 'power3.out',
+              stagger: 0.12,
+              clearProps: 'clipPath,transform',
+              scrollTrigger: { trigger: '.about-cards', start: 'top 80%' },
+            },
           )
           if (c.full) {
             gsap.fromTo(
@@ -77,6 +92,7 @@ export function AboutSection() {
           </div>
         </div>
       </div>
+      <AboutBlocks />
     </section>
   )
 }

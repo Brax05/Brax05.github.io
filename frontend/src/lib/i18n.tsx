@@ -31,6 +31,8 @@ const es = {
     body: 'Para que no se rompan en producción. Soy QA Engineer y desarrollador full-stack: diseño, construyo y pruebo de punta a punta. Trabajo freelance en web y me estoy certificando en ISTQB CTFL 4.0.',
     location: 'La Serena, Chile',
     portraitAlt: 'Retrato de Brandon “Brax” Muñoz',
+    more: 'Más sobre mí',
+    cta: '¿Hablamos?',
   },
   stack: {
     kicker: 'Nº 02 — Lámina II · Herramientas',
@@ -116,6 +118,8 @@ const en: Dict = {
     body: 'So they don’t break in production. I’m a QA Engineer and full-stack developer: I design, build and test end to end. I freelance on the web and I’m working towards ISTQB CTFL 4.0.',
     location: 'La Serena, Chile',
     portraitAlt: 'Portrait of Brandon “Brax” Muñoz',
+    more: 'More about me',
+    cta: 'Let’s talk',
   },
   stack: {
     kicker: 'Nº 02 — Plate II · Tools',
